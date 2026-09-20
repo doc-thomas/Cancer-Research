@@ -1,0 +1,52 @@
+# Parameter-redacted template: every numeric literal and local path is replaced by Value.
+# Not executable as supplied. Restore appropriate values before use.
+args<-commandArgs(trailingOnly=Value); w<-args[Value]; dir.create(file.path(w,'Figures'),showWarnings=Value)
+o<-'Value';n<-file.path(o,'HER2新基线重分析_配套结果_2Value')
+rd<-function(x)read.csv(file.path(n,x),check.names=Value)
+pred<-rd('Value'); perf<-rd('Value');cal<-rd('Value');comp<-rd('Value')
+core<-read.csv(file.path(o,'Value'))
+custom<-read.csv(file.path(o,'Value'))
+hall<-read.csv(file.path(o,'Value'))
+prob<-rd('Value')
+feat<-c('Tumor_Radscore','Tumor_Habitat_Score','iTED_Score','Peri_Radscore','pTED_Score'); flab<-c('Tumor Radscore','Habitat score','iTED','Peri Radscore','pTED')
+cols<-c('Value','Value','Value');mods<-c('JointEN','OriginalFusion','ClinicalSelected');mlab<-c('Updated four-score','Original five-score','Ki6Value clinical')
+start<-function(k,height=Value,width=Value){png(file.path(w,'Figures',paste0('Figure_',k,'Value')),width=width,height=height,units="Value",res=Value,type="Value");par(family="Value",cex=Value,las=Value)}
+letter<-function(t)mtext(t,side=Value,line=Value,adj=Value,font=Value,cex=Value)
+start('Value',Value);layout(matrix(Value:Value,Value,Value,byrow=Value));par(mar=c(Value,Value,Value,Value))
+plot.new();plot.window(c(Value,Value),c(Value,Value));letter('a) Cohorts and endpoint')
+text(Value,Value,'Value screened women',font=Value,cex=Value);arrows(Value,Value,Value,Value,length=Value);text(Value,Value,'Value included at three institutions',font=Value)
+text(Value,Value,'A Value training  |  B Value external\nC Value external  |  D Value radiogenomics',cex=Value)
+text(Value,Value,'D is a separate Center A cohort');text(Value,Value,'pCR = ypT0/Tis ypN0',font=Value)
+plot.new();plot.window(c(-Value,Value),c(-Value,Value),asp=Value);letter('b) Spatial regions')
+for(j in Value:Value)symbols(Value,Value,circles=c(Value,Value,Value,Value)[j],inches=Value,add=Value,bg=c('Value','Value','Value','Value')[j],fg="Value")
+text(Value,Value,'Tumor',cex=Value);text(Value,-Value,'Concentric rings Value-Value, Value-Value and Value-Value mm',cex=Value);text(Value,-Value,'Schematic anatomy; no tissue localization',cex=Value)
+plot.new();plot.window(c(Value,Value),c(Value,Value));letter('c) Candidate measurements')
+text(Value,Value,'Whole tumor and rings',adj=Value,font=Value);text(Value,Value,'Macro-radiomic scores',adj=Value)
+text(Value,Value,'Habitat volume composition',adj=Value,font=Value);text(Value,Value,'Habitat fractions, Shannon and Simpson',adj=Value,cex=Value)
+text(Value,Value,'Feature variation across subregions',adj=Value,font=Value);text(Value,Value,'iTED and pTED = feature-level dispersion',adj=Value,cex=Value)
+plot.new();plot.window(c(Value,Value),c(Value,Value));letter('d) Linked evaluation questions')
+text(Value,Value,'A-only model fitting',adj=Value,font=Value);text(Value,Value,'Five imaging scores + selected Ki6Value\nFour imaging scores retained',adj=Value,cex=Value)
+text(Value,Value,'Prediction and group-removal comparisons',adj=Value,cex=Value)
+text(Value,Value,'Value paired MRI / bulk RNA cases',adj=Value,font=Value);text(Value,Value,'Modules, pathways, stability\nand conditional explanatory value',adj=Value,cex=Value);dev.off()
+start('Value',Value);par(mfrow=c(Value,Value),mar=c(Value,Value,Value,Value))
+roc<-function(y,p){ii<-order(p,decreasing=Value);y<-y[ii];p<-p[ii];ends<-c(which(diff(p)!=Value),length(p));list(x=c(Value,cumsum(Value-y)[ends]/sum(Value-y)),y=c(Value,cumsum(y)[ends]/sum(y)))}
+for(i in Value:Value){co<-paste0('Center_',c('B','C','D')[i]);d<-pred[pred$Cohort==co,];plot(Value,Value,type="Value",xlim=c(Value,Value),ylim=c(Value,Value),xlab="Value",ylab="Value");abline(Value,Value,col="Value",lty=Value)
+ for(j in Value:Value){z<-roc(d$label,d[[mods[j]]]);lines(z$x,z$y,col=cols[j],lwd=Value,lty=j)}
+ letter(paste0(letters[i],') ',c('External B','External C','Radiogenomics D')[i]));legend('bottomright',legend=mlab,col=cols,lty=Value:Value,lwd=Value,bty="Value",cex=Value)}
+for(i in Value:Value){co<-paste0('Center_',c('B','C','D')[i]);d<-cal[cal$Cohort==co & cal$Model=='JointEN',];plot(d$Mean_predicted,d$Observed,xlim=c(Value,Value),ylim=c(Value,Value),xlab="Value",ylab="Value",pch=Value,col=cols[Value],type="Value",lwd=Value);abline(Value,Value,col="Value",lty=Value);arrows(d$Mean_predicted,d$Wilson_low,d$Mean_predicted,d$Wilson_high,length=Value,angle=Value,code=Value,col=cols[Value]);letter(paste0(letters[i+Value],') Calibration ',c('B','C','D')[i]))};dev.off()
+start('Value',Value);par(mfrow=c(Value,Value),mar=c(Value,Value,Value,Value))
+for(k in c('Brier','AUC')){d<-comp[comp$Family=='A0Value' & comp$Cohort!='Center_A' & comp$Metric==k,];d<-d[order(d$Cohort,d$Comparison),];lab<-paste(sub('Center_','',d$Cohort),ifelse(grepl('NoTED',d$Comparison),'remove TED','remove peritumoral'));y<-rev(seq_len(nrow(d)))
+ plot(d$Estimate,y,xlim=range(c(d$CI_low,d$CI_high,Value))*Value,ylim=c(Value,Value),yaxt="Value",ylab="Value",xlab=paste('Updated minus reduced',k),pch=Value,col=cols[Value]);axis(Value,at=y,labels=lab,las=Value,cex.axis=Value);segments(d$CI_low,y,d$CI_high,y,col=cols[Value],lwd=Value);abline(v=Value,lty=Value,col="Value");letter(if(k=='Brier')'a) Prediction error' else 'b) Discrimination');mtext(if(k=='Brier')'Negative favors updated model' else 'Positive favors updated model',side=Value,line=Value,cex=Value)};dev.off()
+start('Value',Value);layout(matrix(c(Value,Value,Value,Value),Value,Value,byrow=Value),heights=c(Value,Value));par(mar=c(Value,Value,Value,Value))
+for(m in c('MEblue','MEturquoise')){d<-core[core$Feature==m,];d<-d[match(feat,d$Trait),];y<-Value:Value;plot(d$Rho,y,xlim=c(-Value,Value),ylim=c(Value,Value),yaxt="Value",ylab="Value",xlab="Value",pch=Value,col=cols[Value]);axis(Value,at=y,labels=flab,las=Value);segments(d$CI_low,y,d$CI_high,y,lwd=Value,col=cols[Value]);abline(v=Value,lty=Value,col="Value");letter(if(m=='MEblue')'a) Blue module' else 'b) Turquoise module')}
+par(mar=c(Value,Value,Value,Value));d<-prob[match(c('MEblue','MEturquoise'),prob$Module),];plot(d$Rho,Value:Value,xlim=c(-Value,Value),ylim=c(Value,Value),yaxt="Value",ylab="Value",xlab="Value",pch=Value,col=cols[Value]);axis(Value,at=Value:Value,labels=c('Blue','Turquoise'));segments(d$CI_low,Value:Value,d$CI_high,Value:Value,lwd=Value,col=cols[Value]);abline(v=Value,lty=Value,col="Value");letter('c) Probability associations');dev.off()
+start('Value',Value,Value);layout(matrix(c(Value,Value),Value,Value),heights=c(Value,Value));par(mar=c(Value,Value,Value,Value))
+paths<-unique(custom$Feature);mat<-matrix(NA,length(paths),Value);for(i in seq_along(paths))for(j in Value:Value)mat[i,j]<-custom$Rho[custom$Feature==paths[i]&custom$Trait==feat[j]]
+pal<-colorRampPalette(c('Value','white','Value'))(Value);image(Value:Value,seq_along(paths),t(mat[nrow(mat):Value,,drop=Value]),zlim=c(-Value,Value),col=pal,axes=Value,xlab="Value",ylab="Value");axis(Value,at=Value:Value,labels=flab,cex.axis=Value);axis(Value,at=seq_along(paths),labels=rev(ifelse(paths=='PD-L1 expression and PD-Value checkpoint pathway in cancer','PD-L1 / PD-Value checkpoint',paths)),las=Value,cex.axis=Value)
+for(i in seq_along(paths))for(j in Value:Value)text(j,length(paths)-i+Value,sprintf('%.2f',mat[i,j]),cex=Value);letter('a) Curated pathway associations');mtext('Blue = negative; red = positive; cells show Spearman rho',side=Value,line=Value,cex=Value)
+par(mar=c(Value,Value,Value,Value));paths<-unique(hall$Feature);plot(Value,Value,type="Value",xlim=c(-Value,Value),ylim=c(Value,length(paths)+Value),yaxt="Value",ylab="Value",xlab="Value");axis(Value,at=seq_along(paths),labels=rev(gsub('HALLMARK_|_',' ',paths)),las=Value,cex.axis=Value)
+for(j in Value:Value){d<-hall[hall$Trait==c('Peri_Radscore','pTED_Score')[j],];d<-d[match(paths,d$Feature),];y<-rev(seq_along(paths))+c(-Value,Value)[j];segments(d$CI_low,y,d$CI_high,y,col=cols[j],lwd=Value);points(d$Rho,y,pch=c(Value,Value)[j],col=cols[j])};abline(v=Value,lty=Value,col="Value");letter('b) Prespecified peritumoral pathway associations');legend('topleft',legend=c('Peri Radscore','pTED'),pch=c(Value,Value),col=cols[Value:Value],bty="Value",cex=Value);dev.off()
+start('Value',Value);par(mfrow=c(Value,Value),mar=c(Value,Value,Value,Value));a<-rd('Value');v<-rd('Value');v<-v[match(a$Pathway,v$Pathway),];lab<-gsub('Epithelial Mesenchymal Transition','EMT',a$Pathway);y<-Value:Value
+plot(a$Delta_R2,y,ylim=c(Value,Value),xlim=c(Value,Value),yaxt="Value",xlab="Value",ylab="Value",pch=Value,col=cols[Value]);axis(Value,at=y,labels=lab,las=Value,cex.axis=Value);text(Value,y,sprintf('q=%.3f',a$Q_BH8),adj=Value,cex=Value);letter('a) Conditional model fit')
+par(mar=c(Value,Value,Value,Value));plot(v$Delta_Q2,y,ylim=c(Value,Value),xlim=c(-Value,Value),yaxt="Value",xlab="Value",ylab="Value",pch=Value,col=cols[Value]);segments(v$Delta_Q2_split_q25,y,v$Delta_Q2_split_q75,y,lwd=Value,col=cols[Value]);abline(v=Value,lty=Value,col="Value");letter('b) Out-of-fold explanation');mtext('Bars: IQR across repeated splits, not Value% CI',side=Value,line=Value,cex=Value);dev.off()
+cat('All six main figures exported at Value dpi\n')
