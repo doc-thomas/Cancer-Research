@@ -1,0 +1,19 @@
+# Values for the generated example only.
+[extract]
+normalization = "none"
+shell_edges_mm = [2.5, 6.5]
+target_subregion_mm3 = 180.0
+min_region_voxels = 12
+min_segments = 2
+max_segments = 36
+compactness = 4.5
+
+[fit]
+training_cohort = "training"
+features = ["intensity_mean", "intensity_std", "intensity_p10"]
+anchor_feature = "intensity_mean"
+components = 2
+seed = 717
+n_init = 2
+max_iter = 120
+reg_covar = 0.002
